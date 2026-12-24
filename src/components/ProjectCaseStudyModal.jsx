@@ -254,7 +254,7 @@ export function ProjectCaseStudyModal({ project, onClose }) {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#7DD3FC] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#1E293B] px-4 py-2.5 text-sm font-semibold text-[#F8FAFC] hover:border-[#38BDF8]/60 hover:text-[#38BDF8] transition-colors"
                     >
                       <span>Live Deployment</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -265,7 +265,7 @@ export function ProjectCaseStudyModal({ project, onClose }) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:border-slate-500 transition-colors cursor-pointer"
+                  className="rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-[#7DD3FC] transition-colors cursor-pointer"
                 >
                   Close
                 </button>

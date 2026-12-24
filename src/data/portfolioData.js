@@ -15,8 +15,11 @@ export const SITE_CONFIG = {
     { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' },
   ],
-  // Set your Formspree / EmailJS / backend endpoint URL here if configured.
-  // When null, the contact form cleanly opens the user's email client via mailto:.
+  // Paste your Web3Forms Access Key below (or set VITE_WEB3FORMS_ACCESS_KEY in .env / Vercel).
+  // Get a free key at https://web3forms.com using renugopal603@gmail.com
+  web3formsAccessKey: '',
+  // Optional Formspree or custom POST endpoint URL.
+  // When both web3formsAccessKey and contactEndpoint are empty, the form opens mailto:.
   contactEndpoint: null,
 };
 
@@ -35,7 +38,7 @@ export const PERSONAL_INFO = {
   resumePath: '/resume/Renugopal_Y_Resume.pdf',
   resumeFileName: 'Renugopal_Y_Resume.pdf',
   heroIntro:
-    'Building responsive React.js interfaces, scalable Node.js and Express.js REST APIs, and MongoDB-backed full-stack web applications with clean, maintainable code.',
+    'Building responsive React.js interfaces, scalable Node.js and Express.js REST APIs, and MongoDB backend for full-stack web applications with clean, maintainable code.',
   summary:
     'Motivated Junior Full-Stack Developer with hands-on experience building responsive, user-friendly web applications using React.js, JavaScript, Node.js, Express.js, and MongoDB. Skilled in developing reusable UI components, designing REST APIs, integrating databases, and implementing end-to-end application workflows.',
   languages: ['Tamil', 'English'],
@@ -388,7 +391,7 @@ export const PROJECTS = [
       'Room image upload and cloud media handling powered by Cloudinary',
       'AI-generated interior design ideas via Gemini API integration',
       'Furniture placement suggestions tailored to uploaded room layouts',
-      'Interior visualization workflow backed by JWT authentication and MongoDB',
+      'Interior visualization workflow powered by JWT authentication and MongoDB',
     ],
     githubUrl: 'https://github.com/renugopal603-blip/AI-Interior-final',
     liveUrl: 'https://ai-interior-final.vercel.app',

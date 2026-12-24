@@ -46,8 +46,57 @@ export function ContactSection() {
     }
   };
 
+  const web3formsKey = (
+    import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
+    SITE_CONFIG.web3formsAccessKey ||
+    ''
+  ).trim();
+  const hasDirectEmailIntegration = Boolean(web3formsKey || SITE_CONFIG.contactEndpoint);
+
   const onSubmit = async (values) => {
     setStatus({ type: null, message: '' });
+
+    if (web3formsKey) {
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            name: values.fullName.trim(),
+            email: values.email.trim(),
+            subject: values.subject.trim(),
+            message: values.message.trim(),
+            from_name: `${PERSONAL_INFO.name} Portfolio`,
+            replyto: values.email.trim(),
+          }),
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Web3Forms submission failed');
+        }
+
+        setStatus({
+          type: 'success',
+          message:
+            'Your message has been sent directly to my inbox. Thank you for reaching out!',
+        });
+        reset();
+      } catch (err) {
+        setStatus({
+          type: 'error',
+          message:
+            err?.message && err.message !== 'Web3Forms submission failed'
+              ? `${err.message}. You can also email ${PERSONAL_INFO.email} directly.`
+              : `Could not deliver your message right now. Please email ${PERSONAL_INFO.email} directly.`,
+        });
+      }
+      return;
+    }
 
     if (SITE_CONFIG.contactEndpoint) {
       try {
@@ -226,11 +275,15 @@ export function ContactSection() {
                 <h3 className="text-lg font-bold text-[#F8FAFC]">
                   Send a Message
                 </h3>
-                {!SITE_CONFIG.contactEndpoint ? (
+                {!hasDirectEmailIntegration ? (
                   <span className="text-xs text-[#94A3B8]">
                     Composes via your email client
                   </span>
-                ) : null}
+                ) : (
+                  <span className="text-xs text-[#38BDF8]">
+                    Direct inbox delivery enabled
+                  </span>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

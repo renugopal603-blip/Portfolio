@@ -61,7 +61,7 @@ export function ResumeModal({ isOpen, onClose }) {
                   href={PERSONAL_INFO.resumePath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#1E293B] px-3 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#38BDF8]/50 hover:text-[#38BDF8] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8] px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#7DD3FC] transition-colors"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Open in New Tab</span>

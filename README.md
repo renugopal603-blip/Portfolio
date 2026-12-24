@@ -18,7 +18,7 @@ Personal portfolio website for **Renugopal Y** (Junior Full-Stack Developer), bu
 
 1. **Profile Photograph**: Place your photo at `public/images/profile.jpg` and set `profileImage: '/images/profile.jpg'` in `src/data/portfolioData.js`.
 2. **Project Screenshots**: Add images under `public/images/projects/` and set `thumbnail` / `screenshots` in `PROJECTS` inside `src/data/portfolioData.js`.
-3. **Contact Form Endpoint**: Set `SITE_CONFIG.contactEndpoint` in `src/data/portfolioData.js` (e.g., Formspree endpoint) if you want direct server submission instead of the default `mailto:` email-client composition.
+3. **Contact Form (Web3Forms)**: Get a free Access Key at [web3forms.com](https://web3forms.com/) and paste it into `SITE_CONFIG.web3formsAccessKey` in `src/data/portfolioData.js` (or set `VITE_WEB3FORMS_ACCESS_KEY` in `.env` / Vercel Environment Variables). Without a key, the form opens the visitor's email client via `mailto:`.
 4. **Certificate File**: Place your certificate file under `public/certificates/` and set `certificateUrl` in `CERTIFICATIONS`.
 
 ## Scripts

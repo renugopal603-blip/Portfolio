@@ -76,7 +76,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-transparent px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-[#F8FAFC] hover:border-[#38BDF8]/60 hover:text-[#38BDF8] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-[#0F172A] hover:bg-[#7DD3FC] transition-colors shadow-lg shadow-[#38BDF8]/15 cursor-pointer"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Contact Me</span>
