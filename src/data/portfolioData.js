@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   ],
   // Paste your Web3Forms Access Key below (or set VITE_WEB3FORMS_ACCESS_KEY in .env / Vercel).
   // Get a free key at https://web3forms.com using renugopal603@gmail.com
-  web3formsAccessKey: '',
+  web3formsAccessKey: '717c7f85-5305-4389-9d4f-7aa1c7e588d5',
   // Optional Formspree or custom POST endpoint URL.
   // When both web3formsAccessKey and contactEndpoint are empty, the form opens mailto:.
   contactEndpoint: null,
